@@ -1,14 +1,33 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
+import TimerPage from './TimerPage.jsx'
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [page, setPage] = useState(() => window.location.hash === '#timer' ? 'timer' : 'home')
+
+  useEffect(() => {
+    const updatePage = () => {
+      setPage(window.location.hash === '#timer' ? 'timer' : 'home')
+    }
+
+    window.addEventListener('hashchange', updatePage)
+    return () => window.removeEventListener('hashchange', updatePage)
+  }, [])
+
+  if (page === 'timer') {
+    return <TimerPage />
+  }
 
   return (
     <>
+      <header className="home-nav">
+        <a className="home-brand" href="#home">hello_world</a>
+        <a className="timer-nav-link" href="#timer">Open Focus Timer <span aria-hidden="true">↗</span></a>
+      </header>
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
@@ -58,7 +77,7 @@ function App() {
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#social-icon"></use>
           </svg>
-          <h2>Connect with us Here Ashish</h2>
+          <h2>Connect with us Here Ashish Singhal</h2>
           <p>Join the Vite community</p>
           <ul>
             <li>

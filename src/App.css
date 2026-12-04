@@ -17,6 +17,43 @@
   }
 }
 
+.home-nav {
+  width: 100%;
+  padding: 18px 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.home-brand {
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.timer-nav-link {
+  padding: 8px 13px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.timer-nav-link:hover {
+  background: var(--accent-border);
+}
+
+.timer-nav-link span {
+  margin-left: 4px;
+}
+
 .hero {
   position: relative;
 
